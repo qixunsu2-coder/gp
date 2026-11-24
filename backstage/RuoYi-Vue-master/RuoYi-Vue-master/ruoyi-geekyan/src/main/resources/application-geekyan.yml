@@ -1,0 +1,53 @@
+geekyan:
+  ai:
+    # 启动后自动调用一次大模型，在控制台日志确认 Bean 装配与连通性（联调期开启）
+    verify-on-startup: true
+    api-key: 2e8b17aa90ba4dd5a0028948b660510d.GhIvKlPM2KVUdyJA
+    api-url: https://open.bigmodel.cn/api/paas/v4/chat/completions
+    model: glm-4.6v
+  deepseek:
+    api-key: sk-1fb179ac6ed8493aa32c268bb4c130e2
+    api-url: https://api.deepseek.com/v1/chat/completions
+    model: deepseek-chat
+  free-llm:
+    api-key: freellmapi-87c3ee75400e3ca9552d9b4eb2e6ebb1c3d59e72ce74b0f1
+    api-url: http://127.0.0.1:31415/v1
+    model: deepseek-v4-pro
+  nvidia-direct:
+    api-key: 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
+    api-url: https://integrate.api.nvidia.com/v1
+    model: deepseek-ai/deepseek-v4.1-flash
+  baidu-translate:
+    appid: 20260521002617009
+    secret: TT3gVvljp7islQcCP8gb
+  embedding:
+    api-key: freellmapi-87c3ee75400e3ca9552d9b4eb2e6ebb1c3d59e72ce74b0f1
+    api-url: http://127.0.0.1:31415/v1
+    model: text-embedding-v4
+  qdrant:
+    host: 127.0.0.1
+    port: 6334
+    use-tls: false
+    collection: geekyan_knowledge
+  rag:
+    top-k: 5
+    score-threshold: 0.6
+  dict:
+    service-url: http://127.0.0.1:5000
+  analytics:
+    cache-ttl-minutes: 240
+    cache-clear-cron: "0 0 */4 * * ?"
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*Mapper.xml
+  type-aliases-package: com.geekyan.**.entity
+  global-config:
+    db-config:
+      table-prefix: ""
+      id-type: auto
+      logic-delete-field: delFlag
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
