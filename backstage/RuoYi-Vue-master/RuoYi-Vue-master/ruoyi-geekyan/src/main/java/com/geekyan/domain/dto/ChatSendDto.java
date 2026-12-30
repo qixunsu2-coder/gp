@@ -16,4 +16,7 @@ public class ChatSendDto {
 
     /** 科目ID（用于 RAG 检索范围过滤，可为空） */
     private Long subjectId;
+
+    /** 是否启用知识库检索增强（为空则按会话的 useRag 设置） */
+    private Boolean useRag;
 }

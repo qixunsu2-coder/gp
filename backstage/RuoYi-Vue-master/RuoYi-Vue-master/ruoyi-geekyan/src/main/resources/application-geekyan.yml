@@ -1,14 +1,16 @@
 geekyan:
   ai:
     # 启动后自动调用一次大模型，在控制台日志确认 Bean 装配与连通性（联调期开启）
-    verify-on-startup: true
+    # 已关闭：避免启动时自动扣费；需要验证时手动调 GET /geekyan/ai/verify
+    verify-on-startup: false
     api-key: 2e8b17aa90ba4dd5a0028948b660510d.GhIvKlPM2KVUdyJA
     api-url: https://open.bigmodel.cn/api/paas/v4/chat/completions
     model: glm-4.6v
+  # 注：键名沿用 deepseek 是为了不改 LangChain4jConfig 的 @Value；实际已切到连连智枢网关（走免费 Token 礼包）
   deepseek:
-    api-key: sk-1fb179ac6ed8493aa32c268bb4c130e2
-    api-url: https://api.deepseek.com/v1/chat/completions
-    model: deepseek-chat
+    api-key: sk--HNbAp1EwlLM2l2Xp6TsZ2IGvFB6HPoLTbQa_aF5MJs
+    api-url: https://51kik.com/v1/chat/completions
+    model: qwen-plus
   free-llm:
     api-key: freellmapi-87c3ee75400e3ca9552d9b4eb2e6ebb1c3d59e72ce74b0f1
     api-url: http://127.0.0.1:31415/v1
@@ -17,26 +19,55 @@ geekyan:
     api-key: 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
     api-url: https://integrate.api.nvidia.com/v1
     model: deepseek-ai/deepseek-v4.1-flash
-  baidu-translate:
-    appid: 20260521002617009
-    secret: TT3gVvljp7islQcCP8gb
+  # 本地 BGE-M3 服务（D:\graduation project\newTmp\embbing\server.py，OpenAI 兼容，1024 维）
+  # 启动：.venv\Scripts\python.exe server.py ；健康检查 GET http://127.0.0.1:31416/health
   embedding:
-    api-key: freellmapi-87c3ee75400e3ca9552d9b4eb2e6ebb1c3d59e72ce74b0f1
-    api-url: http://127.0.0.1:31415/v1
-    model: text-embedding-v4
+    api-key: local-bge-m3
+    api-url: http://127.0.0.1:31416/v1
+    model: bge-m3
   qdrant:
     host: 127.0.0.1
     port: 6334
     use-tls: false
     collection: geekyan_knowledge
+    # REST 端口（gRPC 无 setPayload 能力，回填 payload 时走 REST）
+    rest-url: http://127.0.0.1:6333
   rag:
     top-k: 5
     score-threshold: 0.6
+    # Step 4 重排 / 混合检索（默认关闭：关闭时检索行为与 1316 片基线逐位一致）
+    # 开启后先按 pool-size 多召回，再按 score + CHAPTER_NOTE 加成 + 词法覆盖率重排，最后截断到 top-k
+    # 打分口径与 TESTRAG/eval/run_eval_rerank.ps1 一致，改这里等于改线上行为，论文需同步记录
+    # 单变量验证：把 doc-type-boost 或 lex-weight 置 0，即只保留另一种手段（对应脚本的 DOCTYPE / HYBRID 模式）
+    rerank:
+      enabled: false
+      pool-size: 15
+      doc-type-boost: 0.02
+      # 词法覆盖率权重：2026-12-29 定参实测为负向信号（0.3→0.3833、0.1→0.4833、0.05→0.55、0→0.6667 严格 R@1），
+      # 故默认置 0 等价关闭该手段；词法代码保留仅用于复现反例，不要再调回 0.3
+      lex-weight: 0
+  # 切分侧过滤开关（默认开启，对应 1316 片基线；置 0/false 可回退到 1379 片基线）
+  # 修改后必须全量重向量化才会生效，且切片总数会变化，论文基线需同步重算
+  # 关键词（习题/真题/练习）内置在 DocSplitManager.EXAM_HEADING_KEYWORDS，此处只控制开关
+  chunk:
+    filter:
+      # 父级导语块的最大字符数：块短于该值且标题是下一块标题的前缀时丢弃（0=关闭）
+      short-intro-length: 100
+      # 习题类块过滤：教材正文中标题命中「习题/真题/练习」的块不入库（EX- 考点总结文档豁免）
+      exam-heading-enabled: true
   dict:
     service-url: http://127.0.0.1:5000
   analytics:
     cache-ttl-minutes: 240
     cache-clear-cron: "0 0 */4 * * ?"
+
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+    clean-disabled: true
 
 mybatis-plus:
   mapper-locations: classpath*:mapper/**/*Mapper.xml

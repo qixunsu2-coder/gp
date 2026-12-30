@@ -1,0 +1,84 @@
+﻿===== B组：导语 + 习题 双开 =====
+任务已启动 taskId=rev-1798273218778  qdrant初始=1334
+[B组] 2/62 failed=0 chunks=48 qdrant=1310
+[B组] 3/62 failed=0 chunks=72 qdrant=1295
+[B组] 3/62 failed=0 chunks=72 qdrant=1295
+[B组] 5/62 failed=0 chunks=131 qdrant=1319
+[B组] 7/62 failed=0 chunks=162 qdrant=1333
+[B组] 10/62 failed=0 chunks=209 qdrant=1324
+[B组] 11/62 failed=0 chunks=228 qdrant=1316
+[B组] 12/62 failed=0 chunks=255 qdrant=1322
+[B组] 13/62 failed=0 chunks=276 qdrant=1287
+[B组] 13/62 failed=0 chunks=276 qdrant=1287
+[B组] 13/62 failed=0 chunks=276 qdrant=1287
+[B组] 14/62 failed=0 chunks=332 qdrant=1315
+[B组] 15/62 failed=0 chunks=360 qdrant=1332
+[B组] 17/62 failed=0 chunks=379 qdrant=1325
+[B组] 19/62 failed=0 chunks=402 qdrant=1316
+[B组] 21/62 failed=0 chunks=444 qdrant=1317
+[B组] 23/62 failed=0 chunks=467 qdrant=1242
+[B组] 23/62 failed=0 chunks=467 qdrant=1242
+[B组] 23/62 failed=0 chunks=467 qdrant=1242
+[B组] 25/62 failed=0 chunks=561 qdrant=1298
+[B组] 25/62 failed=0 chunks=561 qdrant=1298
+[B组] 26/62 failed=0 chunks=593 qdrant=1309
+[B组] 27/62 failed=0 chunks=614 qdrant=1310
+[B组] 30/62 failed=0 chunks=639 qdrant=1315
+[B组] 31/62 failed=0 chunks=654 qdrant=1307
+[B组] 32/62 failed=0 chunks=677 qdrant=1220
+[B组] 32/62 failed=0 chunks=677 qdrant=1220
+[B组] 32/62 failed=0 chunks=677 qdrant=1220
+[B组] 32/62 failed=0 chunks=677 qdrant=1220
+[B组] 36/62 failed=0 chunks=806 qdrant=1318
+[B组] 38/62 failed=0 chunks=829 qdrant=1310
+[B组] 40/62 failed=0 chunks=853 qdrant=1300
+[B组] 42/62 failed=0 chunks=882 qdrant=1283
+[B组] 42/62 failed=0 chunks=882 qdrant=1283
+[B组] 43/62 failed=0 chunks=921 qdrant=1302
+[B组] 43/62 failed=0 chunks=921 qdrant=1322
+[B组] 44/62 failed=0 chunks=941 qdrant=1294
+[B组] 45/62 failed=0 chunks=969 qdrant=1298
+[B组] 46/62 failed=0 chunks=993 qdrant=1310
+[B组] 51/62 failed=0 chunks=1034 qdrant=1303
+[B组] 53/62 failed=0 chunks=1065 qdrant=1302
+[B组] 54/62 failed=0 chunks=1079 qdrant=1262
+[B组] 54/62 failed=0 chunks=1079 qdrant=1262
+[B组] 55/62 failed=0 chunks=1133 qdrant=1265
+[B组] 55/62 failed=0 chunks=1133 qdrant=1265
+[B组] 55/62 failed=0 chunks=1133 qdrant=1265
+[B组] 57/62 failed=0 chunks=1198 qdrant=1293
+[B组] 58/62 failed=0 chunks=1221 qdrant=1295
+[B组] 58/62 failed=0 chunks=1221 qdrant=1295
+[B组] 59/62 failed=0 chunks=1242 qdrant=1262
+[B组] 59/62 failed=0 chunks=1242 qdrant=1262
+[B组] 60/62 failed=0 chunks=1296 qdrant=1300
+[B组] 62/62 failed=0 chunks=1316 qdrant=1316
+[B组] 完成 done=62 failed=0 chunkCount=1316 qdrant=1316
+===== B组评测 =====
+评测完成 → _eval_both.jsonl (60 条)
+
+================ 三组对照（严格口径）================
+组别                  R@1      R@3      R@5      MRR      N
+基线(1379)           0.65      0.9   0.9667   0.7753     60
+A组(仅导语)          0.6667      0.9   0.9667   0.7864     60
+B组(双开)           0.6667   0.9167   0.9667   0.7914     60
+
+================ 三组对照（宽松口径）================
+组别                  R@1      R@3      R@5      MRR      N
+基线(1379)         0.8833   0.9833        1   0.9347     60
+A组(仅导语)             0.9   0.9833        1   0.9458     60
+B组(双开)           0.9167        1        1   0.9583     60
+
+================ 分科宽松 R@1 ================
+组别               S1(DS)   S2(CO)   S3(OS)   S4(CN)
+基线(1379)            0.6        1   0.9333        1
+A组(仅导语)          0.6667        1   0.9333        1
+B组(双开)           0.7333        1   0.9333        1
+
+================ 逐条差异（基线 → B组）================
+DS-03    strict 2->1   loose 2->1   栈的先进后出特性
+DS-04    strict 3->2   loose 3->2   栈和队列的对比
+DS-09    strict 3->2   loose 2->1   邻接矩阵和邻接表的区别
+DS-14    strict 5->3   loose 4->2   各种排序算法的时间复杂度和稳定性对比
+差异条数=4
+B组完成

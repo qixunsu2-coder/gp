@@ -9,7 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * AI 对话会话表 gy_ai_session
+ * AI辅导与对练会话表 gy_ai_session
  */
 @Data
 @TableName("gy_ai_session")
@@ -17,19 +17,32 @@ public class GyAiSession implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @TableId(value = "id", type = IdType.AUTO)
-    private Long id;
+    /** 会话ID */
+    @TableId(value = "session_id", type = IdType.AUTO)
+    private Long sessionId;
 
-    /** 用户ID */
+    /** 所属用户ID */
     private Long userId;
+
+    /** 所属科目ID */
+    private Long subjectId;
+
+    /** 指定知识点ID（对练模式使用） */
+    private Long kpId;
+
+    /** 会话类型（1多学科辅导 2AI对练） */
+    private Integer sessionType;
 
     /** 会话标题 */
     private String title;
 
-    /** 逻辑删除标志 */
-    private String delFlag;
+    /** 是否开启个人资料库RAG（0否 1是） */
+    private Integer useRag;
+
+    /** 状态（1进行中 2已结束） */
+    private Integer status;
 
     private Date createTime;
 
-    // TODO: 按表结构补充字段（科目ID、消息数等）
+    private Date updateTime;
 }

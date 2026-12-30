@@ -1,0 +1,3 @@
+﻿
+结果已写入: D:\graduation project\new\backstage\RuoYi-Vue-master\RuoYi-Vue-master\TESTRAG\eval\_answer_result.jsonl
+报告已写入: D:\graduation project\new\backstage\RuoYi-Vue-master\RuoYi-Vue-master\TESTRAG\eval\_answer_report.txt

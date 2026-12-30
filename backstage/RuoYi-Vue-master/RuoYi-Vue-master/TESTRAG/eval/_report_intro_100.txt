@@ -1,0 +1,116 @@
+﻿===== TopK=5  MinScore=0.6  N=60 =====
+严格口径(仅教材正文)   R@1=0.6667  R@3=0.9  R@5=0.9667  MRR=0.7864
+宽松口径(含等价来源)   R@1=0.9  R@3=0.9833  R@5=1  MRR=0.9458
+
+--- 分科（宽松口径）---
+S1  strict R@1=0.6667 R@3=0.9333 R@5=1 MRR=0.7911 | loose R@1=0.6667 R@3=0.9333 R@5=1 MRR=0.8167
+S2  strict R@1=0.7333 R@3=0.8 R@5=1 MRR=0.81 | loose R@1=1 R@3=1 R@5=1 MRR=1
+S3  strict R@1=0.6667 R@3=1 R@5=1 MRR=0.8333 | loose R@1=0.9333 R@3=1 R@5=1 MRR=0.9667
+S4  strict R@1=0.6 R@3=0.8667 R@5=0.8667 MRR=0.7111 | loose R@1=1 R@3=1 R@5=1 MRR=1
+
+--- 未命中（宽松口径 rank=0）---
+(无)
+
+--- 严格未命中但宽松命中（等价来源救回）---
+共 2 条
+CN-07  strict=miss  loose=rank1  路由表的结构和分组转发
+        -> EX-第四章总结.md > EX-第四章总结 > EX-第四章总结 > 选择题考点总结 > 子网与超网 > 网络层转发分组流程
+CN-09  strict=miss  loose=rank1  TCP三次握手的过程
+        -> EX-第五章总结.md > EX-第五章总结 > EX-第五章总结 > 传输层知识总结 > ※※※TCP协议 > 建立连接：TCP三次握手/三报文握手
+
+--- 宽松 rank=1 但严格 rank>1（由等价来源提前）---
+共 12 条
+CO-03  strict=rank2 loose=rank1  原码反码补码的表示范围
+        -> EX-第二章总结.md > EX-第二章总结 > EX-第二章 数据的表示与运算总结 > 考点总结 > 定点数的编码 > 定点数的编码表示
+CO-12  strict=rank4 loose=rank1  微程序控制器的工作原理
+        -> EX-第五章总结.md > EX-第五章总结 > EX-第五章 中央处理器$(CPU)$总结 > 考点总结 > 控制器的工作原理和功能 > 微程序控制器
+CO-13  strict=rank5 loose=rank1  指令流水线的数据冒险
+        -> EX-第五章总结.md > EX-第五章总结 > EX-第五章 中央处理器$(CPU)$总结 > 考点总结 > 指令流水线 > 流水线概述
+CO-15  strict=rank5 loose=rank1  DMA方式的输入输出过程
+        -> EX-第七章总结.md > EX-第七章总结 > EX-第七章 输入输出$(I/O)$系统总结 > 选择题考点总结 > $I/O$方式 > $DMA$方式
+OS-04  strict=rank2 loose=rank1  先来先服务和短作业优先调度算法
+        -> EX-第二章考点总结.md > EX-第二章考点总结 > EX-第二章 进程管理考点总结 > 选择题考点总结 > 处理机调度 > ※※调度算法
+OS-05  strict=rank2 loose=rank1  信号量和PV操作实现进程同步
+        -> EX-第二章考点总结.md > EX-第二章考点总结 > EX-第二章 进程管理考点总结 > 选择题考点总结 > 同步与互斥 > 信号量
+OS-06  strict=rank2 loose=rank1  死锁产生的四个必要条件
+        -> EX-第二章考点总结.md > EX-第二章考点总结 > EX-第二章 进程管理考点总结 > 选择题考点总结 > 死锁 > 死锁概述
+OS-14  strict=rank2 loose=rank1  SCAN和SSTF磁盘调度算法
+        -> EX-第五章考点总结.md > EX-第五章考点总结 > EX-第五章 设备管理考点总结 > 选择题考点总结 > 磁盘调度算法
+CN-03  strict=rank3 loose=rank1  CRC循环冗余校验怎么算
+        -> EX-第三章总结.md > EX-第三章总结 > EX-选择题考点总结 > 选择题考点总结 > 差错控制 > 检错编码-循环冗余码$CRC$
+CN-06  strict=rank2 loose=rank1  IP地址的分类和子网划分
+        -> EX-第四章总结.md > EX-第四章总结 > EX-第四章总结 > 选择题考点总结 > 子网与超网 > 子网划分
+CN-12  strict=rank2 loose=rank1  DNS递归查询和迭代查询
+        -> EX-第六章总结.md > EX-第六章总结 > EX-第六章总结 > 选择题总结 > DNS
+CN-13  strict=rank3 loose=rank1  FTP的主动模式和被动模式
+        -> EX-第六章总结.md > EX-第六章总结 > EX-第六章总结 > 选择题总结 > 文件传送协议$FTP$
+
+--- 全部明细 ---
+
+id    rankStrict rankLoose nAccept nHits
+--    ---------- --------- ------- -----
+DS-01          1         1       2     5
+DS-02          1         1       2     5
+DS-03          1         1       2     5
+DS-04          2         2       3     5
+DS-05          1         1       1     5
+DS-06          3         2       3     5
+DS-07          2         2       2     5
+DS-08          1         1       2     5
+DS-09          3         2       1     5
+DS-10          1         1       1     5
+DS-11          1         1       1     5
+DS-12          1         1       1     5
+DS-13          1         1       1     5
+DS-14          5         4       3     5
+DS-15          1         1       0     5
+CO-01          1         1       1     5
+CO-02          1         1       1     5
+CO-03          2         1       2     5
+CO-04          1         1       3     5
+CO-05          1         1       2     5
+CO-06          1         1       1     5
+CO-07          1         1       3     5
+CO-08          1         1       2     5
+CO-09          1         1       1     5
+CO-10          1         1       2     5
+CO-11          1         1       1     5
+CO-12          4         1       1     5
+CO-13          5         1       2     5
+CO-14          1         1       1     5
+CO-15          5         1       1     5
+OS-01          1         1       1     5
+OS-02          1         1       1     5
+OS-03          1         1       2     5
+OS-04          2         1       1     5
+OS-05          2         1       1     5
+OS-06          2         1       2     5
+OS-07          1         1       1     5
+OS-08          1         1       2     5
+OS-09          1         1       1     5
+OS-10          1         1       1     5
+OS-11          1         1       1     5
+OS-12          1         1       2     5
+OS-13          2         2       2     5
+OS-14          2         1       1     5
+OS-15          1         1       2     5
+CN-01          1         1       2     5
+CN-02          1         1       1     5
+CN-03          3         1       2     5
+CN-04          1         1       2     5
+CN-05          1         1       1     5
+CN-06          2         1       2     5
+CN-07          0         1       2     5
+CN-08          1         1       1     5
+CN-09          0         1       1     5
+CN-10          1         1       2     5
+CN-11          1         1       2     5
+CN-12          2         1       1     5
+CN-13          3         1       1     5
+CN-14          1         1       0     5
+CN-15          1         1       0     5
+
+
+
+
+结果已写入: D:\graduation project\new\backstage\RuoYi-Vue-master\RuoYi-Vue-master\TESTRAG\eval\_eval_result.jsonl

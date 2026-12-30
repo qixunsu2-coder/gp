@@ -9,7 +9,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 知识库文档切片表 gy_kb_chunk
+ * 知识文档切片表 gy_kb_chunk
  */
 @Data
 @TableName("gy_kb_chunk")
@@ -17,23 +17,39 @@ public class GyKbChunk implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @TableId(value = "id", type = IdType.AUTO)
-    private Long id;
+    /** 知识块ID */
+    @TableId(value = "chunk_id", type = IdType.AUTO)
+    private Long chunkId;
 
     /** 所属文档ID */
     private Long docId;
 
-    /** 切片序号 */
+    /** 所属用户ID（冗余便于隔离校验） */
+    private Long userId;
+
+    /** 所属科目ID */
+    private Long subjectId;
+
+    /** 所属章节ID */
+    private Long chapterId;
+
+    /** 在文档中的顺序下标 */
     private Integer chunkIndex;
+
+    /** Markdown标题面包屑（如 操作系统 > 内存管理 > 页表） */
+    private String headingPath;
 
     /** 切片文本内容 */
     private String content;
 
-    /** 是否已向量化（0否 1是） */
-    private String vectorized;
+    /** 字符长度 */
+    private Integer charLength;
 
-    /** 逻辑删除标志 */
-    private String delFlag;
+    /** Qdrant向量库Point UUID */
+    private String vectorId;
+
+    /** 扩展元数据（JSON） */
+    private String metaJson;
 
     private Date createTime;
 }

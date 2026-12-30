@@ -1,0 +1,34 @@
+totalDocs=62
+EXdocs=30
+  EX EX-ç¬¬åç« èç¹æ»ç».md chunks=27
+  EX EX-ç¬¬äºç« èç¹æ»ç».md chunks=21
+  EX EX-ç¬¬äºç« èç¹æ»ç».md chunks=56
+  EX EX-ç¬¬ä¸ç« èç¹æ»ç».md chunks=28
+  EX EX-ç¬¬ä¸ç« èç¹æ»ç».md chunks=11
+  EX EX-ç®æ³æ»ç».md chunks=88
+  EX EX-ç¬¬åç« èç¹æ»ç».md chunks=6
+  EX EX-ç¬¬å­ç« èç¹æ»ç».md chunks=32
+  EX EX-ç¬¬å«ç« èç¹æ»ç».md chunks=21
+  EX EX-ç¬¬äºç« èç¹æ»ç».md chunks=20
+  EX EX-ç¬¬äºç« éæ©é¢æ»ç».md chunks=3
+  EX EX-ç¬¬äºç« èç¹æ»ç».md chunks=2
+  EX EX-ç¬¬ä¸ç« èç¹æ»ç».md chunks=15
+  EX EX-ç¬¬ä¸ç« èç¹æ»ç».md chunks=23
+  EX EX-DSç¸å³æ»ç».md chunks=110
+  EX EX-ç¬¬åç« æ»ç».md chunks=22
+  EX EX-ç¬¬å­ç« æ»ç».md chunks=7
+  EX EX-ç¬¬äºç« æ»ç».md chunks=39
+  EX EX-ç¬¬äºç« æ»ç».md chunks=20
+  EX EX-ç¬¬ä¸ç« æ»ç».md chunks=28
+  EX EX-ç¬¬ä¸ç« æ»ç».md chunks=24
+  EX EX-ç¬¬ä¸ç« æ»ç».md chunks=12
+  EX EX-éæ©é¢èç¹æ»ç».md chunks=54
+  EX EX-ç¬¬åç« æ»ç».md chunks=51
+  EX EX-ç¬¬å­ç« æ»ç».md chunks=14
+  EX EX-ç¬¬äºç« æ»ç».md chunks=23
+  EX EX-ç¬¬äºç« æ»ç».md chunks=21
+  EX EX-ç¬¬ä¸ç« æ»ç».md chunks=54
+  EX EX-ç¬¬ä¸ç« æ»ç».md chunks=16
+  EX EX-CNéæ©é¢ç¸å³æ»ç».md chunks=4
+zeroChunkDocs=0
+sumChunkCount=1316

@@ -1,0 +1,89 @@
+﻿===== 答案层评测（Step 3） N=60  TopK=5  MinScore=0.6  输入=_chat_result.jsonl =====
+口径声明：基准 = 宽松口径 R@1 0.9167 / MRR 0.9583（PLAN §1.2，1316 片基线）；严格口径同表 0.6667 / 0.7914
+判定复用 run_eval.ps1 的 Test-Strict / Test-Loose（同一 accept 集合，headingPath 后缀匹配）
+
+--- 指标 1：引用正确率（refs 列表口径，与 Step 3 定义一致）---
+样本级：严格=0.9667  宽松=1   （基准：严格 0.6667 / 宽松 0.9167）
+条  级：严格=0.3733（112/300）  宽松=0.6433（193/300）
+
+--- 指标 1c：引用正确率（rank-1 口径，与检索 R@1 同口径可比）---
+样本级：严格=0.65  宽松=0.9   （检索基线 R@1：严格 0.6667 / 宽松 0.9167）
+说明：refs[0] 即检索 Top-1 命中，references 由服务端直接复用检索对象，故本口径恒等于检索 R@1
+
+--- 指标 1b：答案标注引用（[片段N]）口径 ---
+样本级（全部标注均正确）：严格=0.1833  宽松=0.5833
+条  级：严格=0.4581（82/179）  宽松=0.7821（140/179）  越界标注=0
+
+--- 指标 2：忠实度（术语/数值支持率，半自动）---
+平均术语支持率 termCov=0.6897   达标率(termCov>=0.85)=0.1
+  中文二元术语：3625/5565 = 0.6514
+  英文术语：214/245 = 0.8735
+  数值：247/263 = 0.9392   数值全对样本占比=0.9167
+陈述级（句/分点）：micro=0.6392（466/729）  macro=0.6348  全支持样本占比=0.0833  平均句覆盖=0.7727（阈值 cov>=0.75）
+
+--- 未支持术语 Top-20（区分「改写/概括」与「幻觉」用）---
+严格=13  仅依=9  格依=8  提供=8  别如=7  知识=7  补充=7  指出=6  部知=6  未提=6  机制=6  所提=6  理如=5  表述=5  通过=5  程如=5  充说=5  属于=5  引入=5  未引=5
+
+--- 分科（宽松口径）---
+S1  引用正确率(宽松)=1  termCov=0.667  claimRate=0.5913
+S2  引用正确率(宽松)=1  termCov=0.7069  claimRate=0.6434
+S3  引用正确率(宽松)=1  termCov=0.6925  claimRate=0.6376
+S4  引用正确率(宽松)=1  termCov=0.6925  claimRate=0.6668
+
+--- 需复核清单（引用不达标 / termCov<0.85 / 有未支持陈述）---
+共 55 条
+DS-01  loose=True  termCov=0.6944  claimRate=0.75  miss=[据具,度判,选顺,持随,繁插,选链,针空,殊结,进一,一步,步优,优化]
+DS-02  loose=True  termCov=0.3026  claimRate=0.1429  miss=[别如,点结,结构,构不,表节,点包,含数,于指,继节,双向,向遍,遍历]
+DS-03  loose=True  termCov=0.72  claimRate=0  miss=[性即,指数,据只,顶一,端进,取出,先入]
+DS-04  loose=True  termCov=0.7436  claimRate=0.5455  miss=[结如,栈只,逻辑,辑原,栈遵,遵循,列遵,构本,二者,即线,间位,置访]
+DS-05  loose=True  termCov=0.6923  claimRate=0.6471  miss=[式如,先访,根节,节点,再递,归遍,历结,结果,现代,代码,先递,再访]
+DS-06  loose=True  termCov=0.6988  claimRate=0.6667  miss=[找过,程如,找失,将目,回该,若目,值小,值大,重复,述过,直至,至找]
+DS-07  loose=True  termCov=0.8857  claimRate=0.9474  miss=[转调,整包,类型,整理,理如,树成,树根,再将]
+DS-08  loose=True  termCov=0.7031  claimRate=0.7059  miss=[骤直,剩一,取根,认树,深者,造新,左右,树根,根权,并将,新树,生成]
+DS-09  loose=True  termCov=0.4859  claimRate=0.5714  miss=[别如,仅依,阵空,表空,比邻,用图,图类,类型,阵适,于稠,于稀,构特]
+DS-10  loose=True  termCov=0.6442  claimRate=0.7059  miss=[有如,比信,信息,现方,归本,系统,统栈,历特,深地,地访,问邻,式进]
+DS-11  loose=True  termCov=0.5085  claimRate=0.4118  miss=[法求,点如,严格,格依,心策,策略,择当,离源,未访,访问,问顶,并用]
+DS-12  loose=True  termCov=0.5667  claimRate=0.4  miss=[求解,解步,骤如,行拓,求各,各事,令源,按拓,扑序,列顺,顺序,遍历]
+DS-13  loose=True  termCov=0.785  claimRate=0.75  miss=[表冲,解决,决方,法包,求表,形如,次哈,希计,算地,称拉,字用,用单]
+DS-14  loose=True  termCov=0.7407  claimRate=0.875  miss=[根据,比如,题解,位数,如十,十进,进制,含折,未提,余变,故不,不补]
+DS-15  loose=True  termCov=0.8333  claimRate=0.75  miss=[算方,法如,该方,法适,适用,析排]
+CO-01  loose=True  termCov=0.575  claimRate=0.5385  miss=[算方,方法,法如,严格,格依,关系,指平,令所,序所,总时,加权,权平]
+CO-02  loose=True  termCov=0.4881  claimRate=0.125  miss=[换方,法如,仅依,据所,所提,提供,右向,向左,每组,组转,制数,数字]
+CO-03  loose=True  termCov=0.354  claimRate=0.52  miss=[根据,围如,另有,确指,指出,例验,合判,笔误,如将,将字,字长,长记]
+CO-04  loose=True  termCov=0.5593  claimRate=0.4667  miss=[示如,仅依,据所,所提,提供,基本,本结,结构,示正,即真,真阶,化时]
+CO-05  loose=True  termCov=0.8027  claimRate=0.8148  miss=[构如,仅依,据所,所提,提供,供资,按速,置分,分层,由大,多维,元物]
+CO-06  loose=True  termCov=0.7891  claimRate=0.8182  miss=[别如,储原,原理,态保,持不,不变,用栅,荷存,只用,耗大,缓存,但密]
+CO-07  loose=True  termCov=0.7765  claimRate=0.6154  miss=[式有,有三,一确,确定,一行,射关,关系,现简,意一,组含,块先,先按]
+CO-08  loose=True  termCov=0.5591  claimRate=0.4286  miss=[理如,合构,构成,成虚,存统,成一,该空,户程,序使,用虚,问存,统负]
+CO-09  loose=True  termCov=0.8293  claimRate=0.8  miss=[式由,段组,组成,行何,于表,料指,指出]
+CO-11  loose=True  termCov=0.8065  claimRate=0.8485  miss=[别如,严格,格依,表架,低功,耗设,设备,杂度,令多,只选,杂功,由多]
+CO-12  loose=True  termCov=0.7236  claimRate=0.7143  miss=[理如,令已,成微,序入,由当,该指,行微,令包,含操,生控,循环,环取]
+CO-13  loose=True  termCov=0.6747  claimRate=0.4615  miss=[称数,间存,序依,赖关,关系,令必,成某,某项,项操,表现,型包,令尚]
+CO-15  loose=True  termCov=0.7769  claimRate=0.5  miss=[出过,程如,理阶,如设,设置,置主,送阶,任一,一机,管地,器直,接控]
+OS-01  loose=True  termCov=0.4815  claimRate=0.4444  miss=[征包,确列,标题,题存,续小,小节,推知,但因,未给,出具,确认,余两]
+OS-02  loose=True  termCov=0.7909  claimRate=0.7273  miss=[成如,具有,有动,而进,即进,三部,分构,构成,程配,于描,栈属,属于]
+OS-03  loose=True  termCov=0.7402  claimRate=0.8889  miss=[别如,严格,格依,只共,享所,所属,属进,如地,打开,即处,如页,完整]
+OS-04  loose=True  termCov=0.6  claimRate=0.5882  miss=[归纳,纳如,用范,范围,两者,有非,指非,式变,平性,饿问,因短,业持]
+OS-05  loose=True  termCov=0.5478  claimRate=0.4286  miss=[作实,现进,结如,量本,用作,于申,请资,程阻,于释,若有,步实,现原]
+OS-07  loose=True  termCov=0.7632  claimRate=0.8  miss=[项包,表则,表用,于解,决分,址映,射问,使进,不连]
+OS-08  loose=True  termCov=0.5849  claimRate=0.3333  miss=[别如,严格,格依,页用,于解,存利,段用,于满,页大,小固,由系,段大]
+OS-09  loose=True  termCov=0.6723  claimRate=0.8421  miss=[程如,合各,址结,结构,一次,若成,成立,则触,触发,发段,利用,项包]
+OS-10  loose=True  termCov=0.7518  claimRate=0.2308  miss=[程如,严格,格依,即页,则触,断属,理流,流程,则分,配空,存调,如有]
+OS-11  loose=True  termCov=0.6951  claimRate=0.5714  miss=[即检,去页,问历,历史,汰自,次访,来经,历时,心思,来不,现方,方式]
+OS-12  loose=True  termCov=0.6466  claimRate=0.5  miss=[动现,系如,本原,数小,小于,致频,同页,通过,过观,测得,非预,反映]
+OS-13  loose=True  termCov=0.7273  claimRate=0.75  miss=[式有,接存,储器,器访,访问,表格]
+OS-14  loose=True  termCov=0.77  claimRate=0.625  miss=[点如,仅依,头位,置距,距离,次寻,间比,优于,总寻,例计,头沿,沿一]
+OS-15  loose=True  termCov=0.7466  claimRate=0.8333  miss=[配具,具有,仅依,称索,录该,件所,理地,表建,无碎,于文,换过,获取]
+CN-01  loose=True  termCov=0.7021  claimRate=0.6667  miss=[义如,于表,本计,量不,指每,秒传,秒信,号状,态变,式关,平数,即码]
+CN-02  loose=True  termCov=0.6562  claimRate=0.6667  miss=[点如,仅依,定方,式有,有两,任选,占用,用频,网波,带利,利用,因每]
+CN-03  loose=True  termCov=0.5841  claimRate=0.4444  miss=[即多,则阶,原始,始数,添加,将加,据用,不进,进位,不借,借位,二进]
+CN-04  loose=True  termCov=0.7328  claimRate=0.7143  miss=[理如,送过,若检,压异,异常,常变,明发,则立,补充,充说,概括,闲即]
+CN-05  loose=True  termCov=0.4881  claimRate=0.375  miss=[表如,三步,如收,查转,若知,则直,发往,往该,该端,若不,则广,表项]
+CN-06  loose=True  termCov=0.719  claimRate=0.7  miss=[分如,严格,格依,五类,址范,原两,分出,出一,变原,原网,部不,减小]
+CN-07  loose=True  termCov=0.6558  claimRate=0.5882  miss=[发如,即输,总有,于处,理未,未匹,法生,生成,常由,发流,法如,组首]
+CN-08  loose=True  termCov=0.68  claimRate=0.6875  miss=[指确,性过,面行,心目,目标,止因,因过,组导,甚至,至出,组丢,体包]
+CN-09  loose=True  termCov=0.8471  claimRate=0.9444  miss=[程如,端向,择初,但消,耗一,器收,并分,自身,身选,立完,手报,方即]
+CN-10  loose=True  termCov=0.7358  claimRate=0.6  miss=[别如,仅依,据所,所提,供资,接方,方式,有连,接时,不编,号报,重传]
+CN-12  loose=True  termCov=0.3833  claimRate=0.3  miss=[点如,器代,代替,替主,机完,成整,询过,即本,器依,次向,终将,将结]
+CN-13  loose=True  termCov=0.6476  claimRate=0.7143  miss=[式如,接使,用端,用服,端固,定端,并通,令将,将该,该端,号告,口主]
+CN-15  loose=True  termCov=0.587  claimRate=0.6  miss=[工作,作原,理如,息进,行过,层进,态进,未说,明各,各类,类防,体工]

@@ -12,7 +12,7 @@ import java.util.concurrent.ThreadPoolExecutor;
  * 全局线程池配置：AI 流式对话、文档向量化等异步任务的线程隔离。
  */
 @EnableAsync
-@Configuration
+@Configuration("geekyanThreadPoolConfig")
 public class ThreadPoolConfig {
 
     /**

@@ -1,12 +1,12 @@
 package com.geekyan.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.geekyan.domain.entity.GyReviewPlan;
+import com.geekyan.domain.entity.GyAiMessage;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
- * 复习计划 Mapper
+ * AI 对话消息 Mapper
  */
 @Mapper
-public interface GyReviewPlanMapper extends BaseMapper<GyReviewPlan> {
+public interface GyAiMessageMapper extends BaseMapper<GyAiMessage> {
 }

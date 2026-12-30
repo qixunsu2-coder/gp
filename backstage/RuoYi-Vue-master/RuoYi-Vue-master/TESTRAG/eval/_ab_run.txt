@@ -1,0 +1,81 @@
+﻿===== A组：仅导语过滤（threshold= 100 ）=====
+后端已以A组参数启动
+[A组] 任务已启动 taskId=rev-1798270937671
+[A组] 1/62 failed=0 chunks=22
+[A组] 3/62 failed=0 chunks=75
+[A组] 3/62 failed=0 chunks=75
+[A组] 5/62 failed=0 chunks=136
+[A组] 7/62 failed=0 chunks=170
+[A组] 8/62 failed=0 chunks=187
+[A组] 10/62 failed=0 chunks=223
+[A组] 11/62 failed=0 chunks=243
+[A组] 12/62 failed=0 chunks=270
+[A组] 13/62 failed=0 chunks=291
+[A组] 13/62 failed=0 chunks=291
+[A组] 13/62 failed=0 chunks=291
+[A组] 14/62 failed=0 chunks=347
+[A组] 15/62 failed=0 chunks=375
+[A组] 17/62 failed=0 chunks=394
+[A组] 19/62 failed=0 chunks=419
+[A组] 21/62 failed=0 chunks=466
+[A组] 23/62 failed=0 chunks=495
+[A组] 23/62 failed=0 chunks=495
+[A组] 23/62 failed=0 chunks=495
+[A组] 25/62 failed=0 chunks=589
+[A组] 25/62 failed=0 chunks=589
+[A组] 26/62 failed=0 chunks=621
+[A组] 27/62 failed=0 chunks=642
+[A组] 30/62 failed=0 chunks=667
+[A组] 31/62 failed=0 chunks=682
+[A组] 32/62 failed=0 chunks=705
+[A组] 32/62 failed=0 chunks=705
+[A组] 32/62 failed=0 chunks=705
+[A组] 32/62 failed=0 chunks=705
+[A组] 36/62 failed=0 chunks=834
+[A组] 38/62 failed=0 chunks=861
+[A组] 40/62 failed=0 chunks=889
+[A组] 41/62 failed=0 chunks=911
+[A组] 42/62 failed=0 chunks=918
+[A组] 42/62 failed=0 chunks=918
+[A组] 43/62 failed=0 chunks=957
+[A组] 44/62 failed=0 chunks=977
+[A组] 45/62 failed=0 chunks=1005
+[A组] 45/62 failed=0 chunks=1005
+[A组] 49/62 failed=0 chunks=1057
+[A组] 52/62 failed=0 chunks=1089
+[A组] 54/62 failed=0 chunks=1121
+[A组] 54/62 failed=0 chunks=1121
+[A组] 54/62 failed=0 chunks=1121
+[A组] 55/62 failed=0 chunks=1175
+[A组] 55/62 failed=0 chunks=1175
+[A组] 56/62 failed=0 chunks=1226
+[A组] 57/62 failed=0 chunks=1240
+[A组] 58/62 failed=0 chunks=1263
+[A组] 59/62 failed=0 chunks=1284
+[A组] 59/62 failed=0 chunks=1284
+[A组] 59/62 failed=0 chunks=1284
+[A组] 60/62 failed=0 chunks=1338
+[A组] 62/62 failed=0 chunks=1358
+[A组] 完成：done=62 failed=0 chunkCount=1358 qdrant=1358
+[intro_100] 评测完成，60 条 → _eval_intro_100.jsonl
+===== B组：导语 + 习题 双开 =====
+后端已以B组参数启动
+[B组] 任务已启动 taskId=rev-1798272633776
+[B组] 2/62 failed=0 chunks=48
+[B组] 3/62 failed=0 chunks=72
+[B组] 3/62 failed=0 chunks=72
+[B组] 5/62 failed=0 chunks=131
+powershell : Invoke-RestMethod : 无法连接到远程服务器
+At line:16 char:1
++ powershell -NoProfile -ExecutionPolicy Bypass -File .\_run_ab.ps1 *>  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Invoke-RestMethod : 无法连接到远程服务器:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At D:\graduation project\new\backstage\RuoYi-Vue-master\RuoYi-Vue-master\TESTRAG\eval\_run_ab.ps1:63 char:12
++     $cap = Invoke-RestMethod -Uri "$appUrl/captchaImage" -TimeoutSec  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc 
+   eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+ 

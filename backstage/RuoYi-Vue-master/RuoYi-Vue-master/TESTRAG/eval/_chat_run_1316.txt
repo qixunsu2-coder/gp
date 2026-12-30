@@ -1,0 +1,12 @@
+﻿
+===== 问答端到端评测汇总（N=60）=====
+成功=60  失败=0  空答案=0
+端到端耗时 avg=8336ms  min=1886ms  max=16009ms
+平均引用条数=5
+经历重试的条数=0
+引用回填与检索不一致条数=0
+
+--- 引用回填不一致清单（应为 0）---
+(无)
+
+结果已写入: D:\graduation project\new\backstage\RuoYi-Vue-master\RuoYi-Vue-master\TESTRAG\eval\_chat_result.jsonl
